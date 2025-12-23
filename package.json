@@ -1,0 +1,21 @@
+{
+  "name": "youtube-transcript-dlp",
+  "version": "0.1.0",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "src/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "transcript",
+    "subtitle",
+    "ytdlp"
+  ],
+  "dependencies": {
+    "ytdlp-nodejs": "^2.3.5"
+  }
+}
