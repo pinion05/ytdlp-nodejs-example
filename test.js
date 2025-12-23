@@ -33,7 +33,7 @@ const urls = [
   for (const url of urls) {
     try {
       console.log(`Processing: ${url}`);
-      const text = await getSubtitleText(url);
+      const text = await getSubtitleText(url, 'ko');
       const videoId = getVideoId(url);
       const filename = `${videoId}.txt`;
       fs.writeFileSync(filename, text, 'utf-8');

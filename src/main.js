@@ -3,7 +3,7 @@ const { pickSubtitle, pickSubtitleEntry } = require('./subtitle/selection');
 const { parseCaptionText, parseJson3 } = require('./subtitle/parse');
 const { buildPlainTextSingleLine } = require('./subtitle/format');
 
-async function fetchAndParse(url) {
+async function fetchAndParse(url, language = 'ko', preferAuto = true) {
   if (!url) {
     throw new Error('URL is required.');
   }
@@ -15,9 +15,14 @@ async function fetchAndParse(url) {
     throw new Error('Only single video URLs are supported.');
   }
 
-  const picked = pickSubtitle(info.subtitles, info.automatic_captions);
+  const picked = pickSubtitle(
+    info.subtitles,
+    info.automatic_captions,
+    language,
+    preferAuto
+  );
   if (!picked) {
-    throw new Error('No Korean subtitles or auto-captions found.');
+    throw new Error('No matching subtitles or auto-captions found.');
   }
 
   const entry = pickSubtitleEntry(picked.list);
@@ -43,8 +48,12 @@ async function fetchAndParse(url) {
   return { info, picked, entry, subtitles };
 }
 
-async function getSubtitleJson(url) {
-  const { info, picked, entry, subtitles } = await fetchAndParse(url);
+async function getSubtitleJson(url, language = 'ko', preferAuto = true) {
+  const { info, picked, entry, subtitles } = await fetchAndParse(
+    url,
+    language,
+    preferAuto
+  );
   return {
     title: info.title,
     url,
@@ -56,8 +65,8 @@ async function getSubtitleJson(url) {
   };
 }
 
-async function getSubtitleText(url) {
-  const { subtitles } = await fetchAndParse(url);
+async function getSubtitleText(url, language = 'ko', preferAuto = true) {
+  const { subtitles } = await fetchAndParse(url, language, preferAuto);
   return buildPlainTextSingleLine(subtitles);
 }
 

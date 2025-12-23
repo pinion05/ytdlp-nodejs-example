@@ -18,7 +18,10 @@ const { getSubtitleJson, getSubtitleText } = require('youtube-transcript-dlp');
 
 const url = 'https://www.youtube.com/watch?v=...';
 
-const json = await getSubtitleJson(url);
+// preferAuto (옵션, 기본값 true)
+// true: 사용자자막 -> 자동자막
+// false: 자동자막 -> 사용자자막
+const json = await getSubtitleJson(url, 'ko');
 // Returns:
 // {
 //   title: string,
@@ -30,6 +33,6 @@ const json = await getSubtitleJson(url);
 //   subtitles: Array<{ startMs: number, endMs: number, text: string }>
 // }
 
-const text = await getSubtitleText(url);
+const text = await getSubtitleText(url, 'en', false);
 // Returns: string (single-line, sentences concatenated)
 ```
