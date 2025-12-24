@@ -6,7 +6,7 @@ const DEFAULT_LANGUAGE_PREFERENCES = [
   'ko-KO',
 ];
 
-const EXT_PREFERENCES = ['json3', 'vtt', 'srt'];
+const EXT_PREFERENCES = ['vtt', 'srt', 'json3'];
 
 function normalizeLang(lang) {
   return String(lang || '')
@@ -27,12 +27,12 @@ function buildLanguagePreferences(language) {
 function pickSubtitle(subtitles, autoSubtitles, language, preferAuto) {
   const orderedSources = preferAuto
     ? [
-        { subtitles, isAuto: false },
         { subtitles: autoSubtitles, isAuto: true },
+        { subtitles, isAuto: false },
       ]
     : [
-        { subtitles: autoSubtitles, isAuto: true },
         { subtitles, isAuto: false },
+        { subtitles: autoSubtitles, isAuto: true },
       ];
 
   for (const source of orderedSources) {
