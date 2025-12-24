@@ -43,6 +43,30 @@ function getYtdlp() {
   return cachedYtdlp;
 }
 
+function extractVideoId(inputUrl) {
+  if (!inputUrl) return null;
+  try {
+    const parsed = new URL(inputUrl);
+    const vParam = parsed.searchParams.get('v');
+    if (vParam) return vParam;
+
+    const parts = parsed.pathname.split('/').filter(Boolean);
+    const host = parsed.hostname.replace(/^www\./, '');
+    if (host === 'youtu.be' && parts[0]) return parts[0];
+    if (parts[0] === 'shorts' && parts[1]) return parts[1];
+  } catch (err) {
+    return null;
+  }
+  return null;
+}
+
+// Normalize playlist/time parameters to a single video URL.
+function normalizeVideoUrl(inputUrl) {
+  const videoId = extractVideoId(inputUrl);
+  if (!videoId) return inputUrl;
+  return `https://www.youtube.com/watch?v=${videoId}`;
+}
+
 function resolveProfile(options) {
   if (!options || !options.reliability) return RELIABILITY_PROFILES.safe;
   const key = String(options.reliability);
@@ -160,7 +184,8 @@ async function fetchAndParse(url, language = 'ko', preferAuto = true, options = 
   }
 
   const profile = resolveProfile(options);
-  const info = await getInfoWithRetry(url, profile);
+  const normalizedUrl = normalizeVideoUrl(url);
+  const info = await getInfoWithRetry(normalizedUrl, profile);
 
   if (info._type !== 'video') {
     throw new Error('Only single video URLs are supported.');

@@ -22,6 +22,7 @@ const url = 'https://www.youtube.com/watch?v=...';
 // true: 자동자막 -> 사용자자막
 // false: 사용자자막 -> 자동자막
 // options.reliability: 'safe' | 'balanced' | 'fast' (기본값 safe)
+// playlist/time 파라미터(list, index, pp, t, start 등)는 단일 영상 처리 위해 제거됩니다.
 const json = await getSubtitleJson(url, 'ko', true, { reliability: 'balanced' });
 // Returns:
 // {
